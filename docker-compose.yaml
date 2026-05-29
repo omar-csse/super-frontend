@@ -1,0 +1,10 @@
+services:
+  dashboards:
+    build:
+      context: .
+    image: dashboards-frontend
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    env_file:
+      - .env

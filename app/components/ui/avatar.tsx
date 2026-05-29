@@ -1,0 +1,37 @@
+import { type HTMLAttributes, forwardRef } from 'react';
+
+import { cn } from '~/lib/utils';
+
+//
+//
+
+const Avatar = forwardRef<HTMLDivElement, HTMLAttributes<HTMLDivElement>>(
+  ({ className, ...props }, ref) => (
+    <div
+      ref={ref}
+      className={cn('relative flex shrink-0 overflow-hidden rounded-full', className)}
+      {...props}
+    />
+  ),
+);
+Avatar.displayName = 'Avatar';
+
+//
+//
+
+const AvatarFallback = forwardRef<HTMLDivElement, HTMLAttributes<HTMLDivElement>>(
+  ({ className, ...props }, ref) => (
+    <div
+      ref={ref}
+      className={cn(
+        'flex h-full w-full items-center justify-center rounded-full',
+        'bg-brand-600 text-white text-sm font-medium',
+        className,
+      )}
+      {...props}
+    />
+  ),
+);
+AvatarFallback.displayName = 'AvatarFallback';
+
+export { Avatar, AvatarFallback };

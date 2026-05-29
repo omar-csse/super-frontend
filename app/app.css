@@ -1,0 +1,113 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", "Noto Sans Arabic", ui-sans-serif, system-ui, sans-serif,
+    "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+
+  --color-brand-900: #132857;
+  --color-brand-800: #1a3570;
+  --color-brand-700: #0071b8;
+  --color-brand-600: #00aeef;
+  --color-brand-500: #00c1db;
+  --color-brand-100: #c7def9;
+  --color-brand-muted: #57667c;
+
+  --color-accent-green: #34d399;
+  --color-accent-red: #ef4444;
+  --color-accent-orange: #f59e0b;
+}
+
+:root {
+  --color-blue: #132857;
+}
+
+html,
+body {
+  @apply bg-white;
+}
+
+
+/**/
+
+
+.typing-animation {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  max-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  border-inline-end: 2px solid white;
+  animation:
+    typing-title 6.5s steps(60, end) forwards,
+    typing-cursor 1.5s step-end infinite 6.5s;
+}
+
+@keyframes typing-title {
+  from {
+    max-width: 0;
+  }
+
+  to {
+    max-width: min(700px, 100%);
+  }
+}
+
+@keyframes typing-cursor {
+  50% {
+    border-color: transparent;
+  }
+}
+
+@media (max-width: 640px) {
+  .typing-animation {
+    display: inline;
+    max-width: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    border-inline-end: 0;
+    animation: none;
+  }
+}
+
+
+/**/
+
+
+.loading-logo {
+  animation: logo-loader 3.5s linear infinite;
+  will-change: opacity, transform;
+}
+
+@keyframes logo-loader {
+  0% {
+    opacity: 0.3;
+    transform: rotate(0deg);
+  }
+
+  50% {
+    opacity: 0.7;
+    transform: rotate(180deg);
+  }
+
+  100% {
+    opacity: 0.3;
+    transform: rotate(360deg);
+  }
+}
+
+
+/**/
+
+
+@keyframes pageEnter {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
